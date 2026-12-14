@@ -1,0 +1,23 @@
+{
+  "mean_reduction": ["mean reduction", "reduce mean", "mean pool", "mean pooling", "ReduceMean", "求均值", "求平均", "均值归约", "均值池化", "平均池化", "averaging reduction"],
+  "precision_loss": ["precision mismatch", "precision loss", "loss of precision", "numerical drift", "roundoff error", "精度漂移", "精度损失", "精度偏差", "精度不匹配", "数值偏差", "舍入误差"],
+  "cancellation": ["cancellation", "catastrophic cancellation", "loss of significance", "消减误差", "消去误差", "大数相消", "正负相消", "灾难性抵消"],
+  "small_values": ["small value", "small values", "near zero", "near-zero values", "小数值", "小值", "极小数", "接近零", "近零"],
+  "compensated_sum": ["Kahan", "Kahan summation", "compensated sum", "compensated summation", "补偿累加", "补偿求和"],
+  "exponential": ["exp", "vexp", "native vexp", "exponential", "指数运算", "自然指数", "指数函数", "计算指数"],
+  "overflow": ["overflow", "exceeds representable range", "超出表示范围", "超出可表示范围", "数值溢出", "上溢"],
+  "underflow": ["underflow", "数值下溢", "下溢"],
+  "double_rounding": ["double rounding", "rounded twice", "二次舍入", "双重舍入", "两次舍入"],
+  "bank_conflict": ["bank conflict", "bank conflicts", "存储体冲突", "分块访存冲突", "bank 冲突"],
+  "unaligned_copy": ["unaligned copy", "unaligned transfer", "unaligned access", "非对齐搬运", "未对齐拷贝", "非对齐访存"],
+  "ub_capacity": ["UB budget", "UB overflow", "UB overalloc", "unified buffer capacity", "片上缓冲不足", "统一缓冲区容量", "UB 超配", "UB 容量不足"],
+  "double_buffer": ["double buffer", "double buffering", "ping pong", "双缓冲", "乒乓缓存", "乒乓缓冲"],
+  "pipeline_depth": ["pipeline depth", "queue depth", "队列深度", "流水深度", "流水线深度"],
+  "memory_bound": ["memory bound", "bandwidth bound", "memory bandwidth bottleneck", "带宽受限", "受访存限制", "访存瓶颈", "内存带宽瓶颈"],
+  "tail_tile": ["tail tile", "tail block", "remainder tile", "尾块", "尾部分块", "末尾不足一块"],
+  "load_balance": ["load balance", "load balancing", "load imbalance", "workload imbalance", "核间不均", "负载不均", "负载均衡"],
+  "paired_timing": ["paired measurement", "paired timing", "paired benchmark", "交替计时", "交替测量", "同场配对", "配对测速"],
+  "timing_noise": ["measurement noise", "timing noise", "timing variance", "timing jitter", "计时噪声", "耗时抖动", "测量波动", "计时抖动"],
+  "link_error": ["undefined reference", "unresolved external symbol", "unresolved symbol", "未定义引用", "未解析的外部符号", "链接符号缺失"],
+  "synchronization": ["PipeBarrier", "pipeline barrier", "同步屏障", "流水线屏障"]
+}

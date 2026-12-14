@@ -1,0 +1,76 @@
+{
+  "operator": "ScatterBlockUpdate",
+  "tags": [
+    "scatter_block_update",
+    "ascendc",
+    "cannbench"
+  ],
+  "cases": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+  ],
+  "environment": {
+    "soc": "Ascend910_9382",
+    "cann": "9.1.0",
+    "os": "Linux aarch64"
+  },
+  "measurement_protocol": "cannbench-season2-2.1.0-scatter_block_update-910_93",
+  "template_version": 1,
+  "workflow": "operator/v1",
+  "build": [
+    "{python}",
+    "{project}/cannbench/adapter.py",
+    "{config}/cannbench.json",
+    "--build"
+  ],
+  "measure": [
+    "{python}",
+    "{project}/cannbench/adapter.py",
+    "{config}/cannbench.json"
+  ],
+  "build_window_seconds": 1200,
+  "timeout_seconds": 3900,
+  "min_gain_pct": 1,
+  "bootstrap": true,
+  "evidence_kind": "device",
+  "cannbench_listed": true,
+  "max_rounds": 20,
+  "goal": "从零实现 CANNBench 官方算子 ScatterBlockUpdate 的原生 Ascend C Direct Launch 版本。严格按 template/official/ 的接口、数学定义、精度和用例验收。用通用构建骨架编写真实 Kernel、Host、绑定和构建注册，再通过官方 Runner 真机测试。",
+  "roles": {
+    "implementer": [
+      "{python}",
+      "{project}/harness/deepseek_role.py",
+      "--provider",
+      "PROVIDER_NAME",
+      "--model",
+      "MODEL_NAME"
+    ],
+    "acceptor": [
+      "{python}",
+      "{project}/harness/deepseek_role.py",
+      "--provider",
+      "PROVIDER_NAME",
+      "--model",
+      "MODEL_NAME"
+    ]
+  },
+  "experience_namespace": "public-dual"
+}

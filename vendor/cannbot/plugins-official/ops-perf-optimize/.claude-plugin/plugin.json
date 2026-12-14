@@ -1,0 +1,17 @@
+{
+  "name": "ops-perf-optimize",
+  "description": "AscendC / CANNBot-DSL 性能调优工作流",
+  "version": "4.1.0",
+  "author": {
+    "name": "CANNBot"
+  },
+  "homepage": "https://gitcode.com/cann/cannbot",
+  "repository": "https://gitcode.com/cann/cannbot",
+  "license": "CANN-2.0",
+  "dependencies": [
+    "ops-perf-optimize-skills"
+  ],
+  "agents": [
+    "./AGENTS.md"
+  ]
+}

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+find_package(ASC REQUIRED HINTS "$ENV{ASCEND_HOME_PATH}")
+project(swiglu_calibration LANGUAGES ASC CXX)
+add_library(probe SHARED probe.asc)
+target_compile_options(probe PRIVATE $<$<COMPILE_LANGUAGE:ASC>:--npu-arch=dav-2201> $<$<COMPILE_LANGUAGE:ASC>:-O2>)
+target_link_libraries(probe PRIVATE ascendcl ascendc_runtime)

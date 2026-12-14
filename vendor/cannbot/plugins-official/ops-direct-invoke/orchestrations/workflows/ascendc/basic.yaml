@@ -1,0 +1,77 @@
+# 正式开发流程。PM 下发 Skill、复用路径和预算；task 路径相对本文件。
+use_when: 一般 Ascend C 直调算子开发或功能修复；按节点图执行，知识搜集不可省略；目标仓无已有算子文档时可省略文档准备，其他节点与验收保留。
+workflow: ops-direct-invoke
+max_parallel: 2
+nodes:
+- id: '0.0'
+  yaml: ../../tasks/ascendc/知识搜集.yaml
+  depends_on: []
+  max_retries: 3
+  variables:
+    executor_skills: 无补充 Skill。
+    verifier_skills: 无补充 Skill。
+    research_focus: 重点搜集算子专项资料、目标芯片 API 组合、不同 shape 的初版 Tiling，以及 SIMD 与 SIMT 两条实现路线的适用性对比。
+- id: '0.1'
+  yaml: ../../tasks/ascendc/黑盒测试设计.yaml
+  depends_on: []
+  max_retries: 3
+- id: '1'
+  yaml: ../../tasks/ascendc/测试工程开发.yaml
+  depends_on:
+  - '0.0'
+  - '0.1'
+  max_retries: 3
+- id: '2'
+  yaml: ../../tasks/ascendc/算子开发.yaml
+  depends_on:
+  - '1'
+  max_retries: 3
+  variables:
+    executor_skills:
+      text: |
+        候选 Skill（本阶段已绑定且实现采用 Tensor API 路线时为必需）：
+        - 必须加载 ascendc-tensor-api-best-practice Skill，按其中的要求执行。
+        候选 Skill（仅在本阶段已绑定且实际证据命中时加载）：
+        - 自测或复现出现输出错误、精度不达标时，必须加载 `ascendc-precision-debug` Skill，按其中的要求执行。
+        - 自测或复现出现卡死、超时、崩溃或内存访问异常时，必须加载 `ascendc-crash-debug` Skill，按其中的要求执行。
+      skills: []
+      skills_by_platform:
+        ascend:
+        - ascendc-tensor-api-best-practice
+        - ascendc-precision-debug
+        - ascendc-crash-debug
+        kirin: []
+    verifier_skills: 无补充 Skill。
+    knowledge_documents: $WORK_DIR/0.0-知识搜集.md
+- id: '3'
+  yaml: ../../tasks/ascendc/白盒测试设计.yaml
+  depends_on:
+  - '2'
+  max_retries: 3
+- id: '4'
+  yaml: ../../tasks/ascendc/代码修复.yaml
+  depends_on:
+  - '3'
+  max_retries: 3
+  variables:
+    executor_skills:
+      text: |
+        候选 Skill（本阶段已绑定且实现采用 Tensor API 路线时为必需）：
+        - 必须加载 ascendc-tensor-api-best-practice Skill，按其中的要求执行。
+        候选 Skill（仅在本阶段已绑定且实际证据命中时加载）：
+        - 自测或复现出现输出错误、精度不达标时，必须加载 `ascendc-precision-debug` Skill，按其中的要求执行。
+        - 自测或复现出现卡死、超时、崩溃或内存访问异常时，必须加载 `ascendc-crash-debug` Skill，按其中的要求执行。
+      skills: []
+      skills_by_platform:
+        ascend:
+        - ascendc-tensor-api-best-practice
+        - ascendc-precision-debug
+        - ascendc-crash-debug
+        kirin: []
+    verifier_skills: 无补充 Skill。
+    repair_requirements: 根据本轮白盒测试设计节点的验收报告、测试执行记录与源码覆盖记录，修复暴露的算子代码缺陷；同步受影响的白盒用例，完成全量黑盒、白盒回归并提供证据供代码检视。没有待修复缺陷且当前版本已有有效全量证据时复用并记录依据，否则补齐验证。
+- id: '5'
+  yaml: ../../tasks/ascendc/文档准备.yaml
+  depends_on:
+  - '4'
+  max_retries: 3

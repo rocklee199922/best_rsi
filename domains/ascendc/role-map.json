@@ -1,0 +1,268 @@
+{
+  "language": "ascendc",
+  "platform": "ascend",
+  "diagnose": {
+    "phases": [
+      [
+        "4",
+        "execute"
+      ]
+    ],
+    "additional": {}
+  },
+  "conditional": [
+    {
+      "tags": [
+        "gemm",
+        "matmul",
+        "cube",
+        "cube-vector"
+      ],
+      "stages": [
+        "design",
+        "review",
+        "implement",
+        "repair"
+      ],
+      "skills": [
+        "ascendc-tiling-design",
+        "ops-opmodel-toolkit"
+      ]
+    },
+    {
+      "tags": [
+        "simt"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "repair",
+        "test"
+      ],
+      "skills": [
+        "ascendc-simt-tiling-design",
+        "ascendc-simt-best-practices"
+      ]
+    },
+    {
+      "tags": [
+        "blaze",
+        "ascend950"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "repair"
+      ],
+      "skills": [
+        "ascendc-blaze-best-practice",
+        "ascendc-tensor-api-best-practice",
+        "ascendc-regbase-best-practice"
+      ]
+    },
+    {
+      "tags": [
+        "mc2"
+      ],
+      "stages": [
+        "design",
+        "implement",
+        "repair"
+      ],
+      "skills": [
+        "ascendc-mc2-best-practice"
+      ]
+    },
+    {
+      "tags": [
+        "registry"
+      ],
+      "stages": [
+        "implement",
+        "repair"
+      ],
+      "skills": [
+        "ascendc-registry-invoke-template"
+      ]
+    }
+  ],
+  "specify": {
+    "phases": [
+      [
+        "0.0",
+        "execute"
+      ]
+    ],
+    "additional": {
+      "specification-needed": [
+        "ops-spec-gen"
+      ],
+      "benchmark-precision": [
+        "ops-precision-standard"
+      ],
+      "environment-check": [
+        "ascendc-env-check",
+        "ops-direct-invoke-env-check"
+      ],
+      "environment-setup": [
+        "cann-env-setup"
+      ]
+    }
+  },
+  "reference": {
+    "phases": [
+      [
+        "0.1",
+        "execute"
+      ]
+    ],
+    "additional": {
+      "golden-needed": [
+        "ops-precision-standard",
+        "ascendc-st-design"
+      ]
+    }
+  },
+  "design": {
+    "phases": [
+      [
+        "0.0",
+        "execute"
+      ]
+    ],
+    "additional": {
+      "tiling": [
+        "ascendc-tiling-design"
+      ],
+      "simt": [
+        "ascendc-simt-tiling-design"
+      ],
+      "api-lookup": [
+        "ascendc-api-best-practices"
+      ],
+      "roofline": [
+        "ops-theoretical-performance-estimation"
+      ]
+    }
+  },
+  "review": {
+    "phases": [
+      [
+        "6",
+        "execute"
+      ]
+    ],
+    "additional": {
+      "profiling-data": [
+        "ops-perf-analysis",
+        "ops-profiling-report",
+        "ascendc-perf-optimize"
+      ],
+      "performance-comparison": [
+        "ops-perf-acceptance-criteria"
+      ],
+      "roofline": [
+        "ops-opmodel-toolkit"
+      ]
+    }
+  },
+  "implement": {
+    "phases": [
+      [
+        "1",
+        "execute"
+      ],
+      [
+        "2",
+        "execute"
+      ]
+    ],
+    "additional": {
+      "performance-optimization": [
+        "ops-perf-implementation",
+        "ascendc-performance-best-practices",
+        "ascendc-perf-optimize"
+      ],
+      "performance-comparison": [
+        "ops-perf-acceptance-criteria"
+      ]
+    }
+  },
+  "repair": {
+    "phases": [
+      [
+        "4",
+        "execute"
+      ]
+    ],
+    "additional": {
+      "performance-optimization": [
+        "ops-perf-implementation",
+        "ascendc-perf-optimize",
+        "ascendc-performance-best-practices"
+      ],
+      "performance-comparison": [
+        "ops-perf-acceptance-criteria"
+      ]
+    }
+  },
+  "test": {
+    "phases": [
+      [
+        "0.1",
+        "execute"
+      ],
+      [
+        "3",
+        "execute"
+      ],
+      [
+        "2",
+        "verify"
+      ],
+      [
+        "6",
+        "verify"
+      ]
+    ],
+    "additional": {
+      "whitebox": [
+        "ascendc-whitebox-design"
+      ],
+      "precision-failure": [
+        "ops-precision-standard"
+      ],
+      "collect-profile": [
+        "ops-profiling"
+      ],
+      "profiling-data": [
+        "ops-profiling-report",
+        "code-performance-advisor"
+      ],
+      "performance-comparison": [
+        "ops-perf-baseline-evaluate",
+        "ops-perf-acceptance-criteria"
+      ]
+    }
+  },
+  "iteration_advisor": {
+    "from_round": 2,
+    "role": "implementer",
+    "skill": "code-performance-advisor",
+    "actions": ["advisor_tag", "advisor_suggest"]
+  },
+  "actors": {
+    "implementer": [
+      "specify",
+      "design",
+      "implement",
+      "repair",
+      "diagnose",
+      "review"
+    ],
+    "acceptor": [
+      "reference",
+      "test"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "ops-perf-optimize",
+  "version": "4.1.0",
+  "description": "AscendC / CANNBot-DSL 性能调优工作流。",
+  "author": {
+    "name": "CANNBot"
+  },
+  "homepage": "https://gitcode.com/cann/cannbot",
+  "repository": "https://gitcode.com/cann/cannbot",
+  "license": "CANN-2.0",
+  "keywords": [
+    "ascendc",
+    "perf-optimize",
+    "performance",
+    "operator",
+    "npu",
+    "workflow",
+    "dsl",
+    "cannbot-dsl"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AscendC / CANNBot-DSL 算子性能调优",
+    "shortDescription": "AscendC / CANNBot-DSL 算子性能调优工作流",
+    "longDescription": "AscendC / CANNBot-DSL 算子端到端性能调优工作流。两个后端均按基线评估→诊断分析→实施验证→后处理的四阶段工作流执行。",
+    "developerName": "CANNBot",
+    "category": "Productivity",
+    "capabilities": [
+      "Skills"
+    ],
+    "defaultPrompt": [
+      "请优化 /path/to/operator下AscendC算子的性能，目标 SoC 为 Ascend950，测试用例在/path/cases下，CANN环境信息是source /path/to/cann/setenv.bash,python环境装在在xx下",
+      "请优化 /path/to/operator 中的Cannbot-DSL 算子，目标 SoC 为 Ascend950, 测试用例在/path/cases下，CANN环境信息是source /path/to/cann/setenv.bash, python环境装在在xx下"
+    ]
+  }
+}
